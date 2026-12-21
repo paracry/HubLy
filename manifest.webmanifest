@@ -1,17 +1,31 @@
 {
   "id": "./",
-  "name": "HubLy by Ashu",
+  "name": "HubLy · by Ashu",
   "short_name": "HubLy",
-  "description": "All of Ashu's Ly tools in one place, updated automatically from GitHub.",
+  "description": "Ashu’s browser tools in one place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#EEF0F8",
-  "theme_color": "#EEF0F8",
+  "background_color": "#191411",
+  "theme_color": "#191411",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/hubly-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/hubly-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/hubly-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -1,42 +1,22 @@
-/* HubLy service worker: keeps the app shell available offline. */
-var VERSION = 'hubly-v7';
-var SHELL = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png'];
-
-self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(VERSION).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
+const PREFIX = 'hubly-shell:' + self.registration.scope + ':';
+const CACHE = PREFIX + 'espresso-motion-v1';
+const HOME = new URL('./index.html', self.registration.scope).href;
+const FILES = ['./index.html','./manifest.webmanifest','./icons/favicon-32.png','./icons/apple-touch-icon.png','./icons/hubly-192.png','./icons/hubly-512.png','./icons/hubly-maskable-512.png'].map(path => new URL(path, self.registration.scope).href);
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})))).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('activate', function(e){
-  e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.filter(function(k){ return k.indexOf('hubly-') === 0 && k !== VERSION; })
-      .map(function(k){ return caches.delete(k); }));
-  }).then(function(){ return self.clients.claim(); }));
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', function(e){
-  var req = e.request;
-  if(req.method !== 'GET') return;
-  // Only handle HubLy's own files. GitHub API and other tools always go to the network.
-  if(req.url.indexOf(self.registration.scope) !== 0) return;
-
-  if(req.mode === 'navigate'){
-    // Network first so updates show up right away; cached copy when offline.
-    e.respondWith(fetch(req).then(function(res){
-      var copy = res.clone();
-      caches.open(VERSION).then(function(c){ c.put('./index.html', copy); });
-      return res;
-    }).catch(function(){
-      return caches.match('./index.html').then(function(r){ return r || caches.match('./'); });
-    }));
-    return;
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if(request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if(url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
+  const clean = url.origin + url.pathname;
+  if(request.mode === 'navigate' && (clean === HOME || clean === self.registration.scope)){
+    event.respondWith(fetch(request).catch(async () => (await (await caches.open(CACHE)).match(HOME)) || Response.error()));
+  } else if(FILES.includes(clean) && clean !== HOME){
+    event.respondWith((async () => (await (await caches.open(CACHE)).match(clean)) || fetch(request))());
   }
-
-  e.respondWith(caches.match(req).then(function(hit){
-    return hit || fetch(req).then(function(res){
-      if(res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(req, copy); }); }
-      return res;
-    });
-  }));
 });
