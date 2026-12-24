@@ -1,10 +1,17 @@
-<p align="center"><img src="icons/hubly-192.png" width="96" height="96" alt="HubLy logo"></p>
+<p align="center">
+  <img src="icons/hubly-192.png" alt="HubLy logo" width="96" height="96">
+</p>
 
-## HubLy
+<h1 align="center">HubLy</h1>
 
-**All my Ly tools in one place, listed automatically from GitHub.** No account. No backend. Installable as an app.
+<p align="center">
+  <b>All my Ly tools in one place, listed automatically from GitHub.</b><br>
+  No account. No backend. Installable as an app.
+</p>
 
-[**Open the live tool →**](https://paracry.github.io/HubLy/)
+<p align="center">
+  <a href="https://paracry.github.io/HubLy/"><b>Open the live tool →</b></a>
+</p>
 
 > The home page for the Ly tools by Ashish Rai. It is a client-side web app that reads my public GitHub repositories.
 
