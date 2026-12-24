@@ -1,4 +1,4 @@
-<p><img src="icons/hubly-192.png" width="96" height="96" alt="HubLy logo"></p>
+<p align="center"><img src="icons/hubly-192.png" width="96" height="96" alt="HubLy logo"></p>
 
 ## HubLy
 
