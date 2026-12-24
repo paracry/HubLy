@@ -1,5 +1,5 @@
 const PREFIX = 'hubly-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'espresso-motion-v1';
+const CACHE = PREFIX + 'espresso-motion-v2';
 const HOME = new URL('./index.html', self.registration.scope).href;
 const FILES = ['./index.html','./manifest.webmanifest','./icons/favicon-32.png','./icons/apple-touch-icon.png','./icons/hubly-192.png','./icons/hubly-512.png','./icons/hubly-maskable-512.png'].map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {
